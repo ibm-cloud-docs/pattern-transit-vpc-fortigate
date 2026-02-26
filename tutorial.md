@@ -1,15 +1,13 @@
 ---
 
 copyright:
-   years: 2025
+   years: 2026
 lastupdated: "2026-02-26"
-
-keywords:
 
 subcollection: pattern-transit-vpc-fortigate
 
 content-type: tutorial
-services: containers, Registry, <subcollection names from toc> # Only if the tutorial includes multiple services. If it only uses your service, don't specify. DO NOT set any platform subcollections.
+services: containers, Registry # Only if the tutorial includes multiple services. If it only uses your service, don't specify. DO NOT set any platform subcollections.
 account-plan: lite # Set `lite` if tutorial can be completed by using only Lite plan services; Set `paid` if the tutorial requires a pay-go or subscription versions of plans for the service
 completion-time: 10m # Estimated time to complete the steps in this tutorial. Minute values are supported up to 90 minutes. Whole hours are also supported; for example: 2h
 
@@ -33,8 +31,7 @@ In this tutorial, you learn how to set up a continuous integration and delivery 
 
 
 
-![Architectural diagram](images/image.svg)
-{: figure caption="A diagram that shows the architecture for my tutorial."}
+![Architectural diagram](images/image.svg){: figure caption="A diagram that shows the architecture for my tutorial."}
 
 The pipeline that you create has the following architecture:
 1. Workflow step 1

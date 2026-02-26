@@ -16,7 +16,7 @@ subcollection: pattern-transit-vpc-fortigate
 {: #deployment}
 
 
-### FortiGate Deployment (HA Single Zone)
+## FortiGate Deployment (HA Single Zone)
 {: #fortigate-deployment-ha-single-zone}
 
 In order to deploy the Fortigate appliance is HA mode, select this offering in the catalog.
@@ -80,7 +80,7 @@ See below the set of parameters as presented in the UI for the Schematics worksp
 ![Image 4](images/image-04.png){: caption="Image 4" caption-side="bottom"}
 
 
-### Fortigate appliances description
+## Fortigate appliances description
 {: #fortigate-appliances-description}
 
 Once the deployment of the FortiGate appliances is complete, you can see two new VSIs deployed into the VPC where the first one is the active and the second one the passive. You should see something like this
@@ -148,7 +148,7 @@ Once the license is applied, you can check the High Availability is already conf
 ![Image 9](images/image-09.png){: caption="Image 9" caption-side="bottom"}
 
 
-### Add a dedicated interface for public connectivity
+## Add a dedicated interface for public connectivity
 {: #add-a-dedicated-interface-for-public-connectivity}
 
 To access the workloads on VPCs via internet (via the Public Address Range), we have created a dedicated interface for it, the port 5. We need to assign an IP address in the subnet transit-eu1-public both on the VNI like in this screenshot (in our case the IP is 10.0.4.10):
@@ -162,7 +162,7 @@ And on the interface (port5) in Fortigate, like this
 Please note this should be done for both the Active and Passive appliances.
 
 
-### Create a Public Address Range subnet and route the public traffic
+## Create a Public Address Range subnet and route the public traffic
 {: #create-a-public-address-range-subnet-and-route-the-public-traffic}
 
 A Public Address Range (PAR) is a contiguous set of public IPs that you can reserve and bind to a VPC in an availability zone.
@@ -222,7 +222,7 @@ Once selected, setup the route for the Spoke VPCs to be routed through the Port 
 ![Image 23](images/image-23.png){: caption="Image 23" caption-side="bottom"}
 
 
-### Enabling spoofing
+## Enabling spoofing
 {: #enabling-spoofing}
 
 If VPC routes are configured to use a FortiGate interface as the next hop, IP spoofing needs to be enabled on that interface so that it can forward traffic correctly.
@@ -244,7 +244,7 @@ We also need to setup the default route for the port 5, where the traffic from/t
 ![Image 25](images/image-25.png){: caption="Image 25" caption-side="bottom"}
 
 
-### Configure the firewall policy
+## Configure the firewall policy
 {: #configure-the-firewall-policy}
 
 As very first configuration, we create a firewall policy that allows any traffic that has as source and destination the port 2, for the internal traffic. You should have something like this.
@@ -254,13 +254,13 @@ Notice the Implicit Deny policy is created by default once the FortiGate is depl
 ![Image 26](images/image-26.png){: caption="Image 26" caption-side="bottom"}
 
 
-### Tutorial, testing connectivity
+## Tutorial, testing connectivity
 {: #tutorial-testing-connectivity}
 
 This section describes the connectivity test to validate the various use cases.
 
 
-#### From server connected via the VPN to Spokes and vice versa
+### From server connected via the VPN to Spokes and vice versa
 {: #from-server-connected-via-the-vpn-to-spokes-and-vice-versa}
 
 In order to test the connectivity between the VSIs into the Spoke VPCs and the remote servers connected via the VPN tunnel, login into this server and ping the VSI. You should see the ping is successful like this.
@@ -272,7 +272,7 @@ The outbound connectivity can be tested by pinging the remote server from the VS
 ![Image 28](images/image-28.png){: caption="Image 28" caption-side="bottom"}
 
 
-#### From Power (DL) to Spokes and vice versa
+### From Power (DL) to Spokes and vice versa
 {: #from-power-dl-to-spokes-and-vice-versa}
 
 In order to test the connectivity between the VSIs into the spoke VPCs and the remote servers connected via the Direct Link, login into the PowerVS VSI and ping the VSI. You should see the ping is successful like this.
@@ -290,7 +290,7 @@ We can test also we can ping the PowerVS VSI from one of the VSIs in the Spoke V
 ![Image 31](images/image-31.png){: caption="Image 31" caption-side="bottom"}
 
 
-#### From Spoke 1 to Spoke 2
+### From Spoke 1 to Spoke 2
 {: #from-spoke-1-to-spoke-2}
 
 In order to test the connectivity between the VSIs into the spoke VPCs, login into the VSI in one spoke VPC and ping the other spoke VPC . You should see the ping is successful.
@@ -300,7 +300,7 @@ In order to test the connectivity between the VSIs into the spoke VPCs, login in
 ![Image 33](images/image-33.png){: caption="Image 33" caption-side="bottom"}
 
 
-#### From Internet to Spoke VSIs and from Spoke VSIs to internet
+### From Internet to Spoke VSIs and from Spoke VSIs to internet
 {: #from-internet-to-spoke-vsis-and-from-spoke-vsis-to-internet}
 
 In order to enable access to one of the VSI into the spoke VPCs from internet and also to allow the VSI to access some services on internet, we have to do some additional configuration in FortiGate.
@@ -328,7 +328,7 @@ Create a Firewall Policy that allows traffic from the internal interface (port 2
 ![Image 38](images/image-38.png){: caption="Image 38" caption-side="bottom"}
 
 
-#### Testing the High Availability failover
+### Testing the High Availability failover
 {: #testing-the-high-availability-failover}
 
 As the setup on the Fortigate and on the IBM Cloud is complete, we can test a scenario where the primary Fortigate goes down.
@@ -356,4 +356,3 @@ Routes on the Ingress route on the Transit Gateway route table.
 You can verify that also the next hop for the public network route table has been dynamically changed from 10.0.4.10 to 10.0.4.20, from the IBM Cloud SDN Connector.
 
 ![Image 42](images/image-42.png){: caption="Image 42" caption-side="bottom"}
-
