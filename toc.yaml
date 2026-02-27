@@ -14,12 +14,7 @@ toc:
   - navgroup:
       id: overview
       topics:
-      - topicgroup:
-          id: topic-group-id
-          label: topic-group-label
-          topics:
-          - topic.md
-      - release-notes.md
+      - topic.md
   - navgroup:
       id: architecture
       topics:
@@ -29,10 +24,6 @@ toc:
       topics:
       - how-to.md
   - navgroup:
-      id: tutorial
-      topics:
-      - tutorial.md
-  - navgroup:
       id: reference
       topics:
       - responsibilities-da.md
@@ -40,7 +31,6 @@ toc:
       id: help
       topics:
       - get-help-da.md
-      - faqs.md
       - topicgroup:
           id: troubleshooting
           label: Troubleshooting
