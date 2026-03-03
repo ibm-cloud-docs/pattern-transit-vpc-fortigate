@@ -20,7 +20,7 @@
       },
       {
         "title": "Securing multiple landing zones with a transit VPC and advanced security capabilities",
-        "href": "https://cloud.ibm.com/docs/pattern-transit-vpc?topic=pattern-transit-vpc-transit-vpc"
+        "href": "/docs/pattern-transit-vpc?topic=pattern-transit-vpc-transit-vpc"
       }
     ]
   },
