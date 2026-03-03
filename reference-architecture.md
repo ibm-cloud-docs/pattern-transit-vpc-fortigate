@@ -15,7 +15,7 @@ subcollection: pattern-transit-vpc-fortigate
 # Architecture
 {: #architecture}
 
-For this deployment guide, we created the following extensive test environment to simulate traffic flow for each of our connectivity use cases. Here a diagram:
+For this deployment guide, we created the following extensive test environment to simulate traffic flow for each of our connectivity use cases. Here is a diagram:
 
 ![Image 1](images/image-01.svg){: caption="Image 1" caption-side="bottom"}
 
@@ -48,4 +48,3 @@ Public Access: An external system was used to test public connectivity over the 
 Internal access
 - Spoke to spoke (East/West): Traffic test included traffic between spokes that is forced through the firewall for inspection
 - Management to spokes: All traffic from the management VPC traversed the firewall
-

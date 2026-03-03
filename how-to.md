@@ -19,59 +19,40 @@ subcollection: pattern-transit-vpc-fortigate
 ## FortiGate Deployment (HA Single Zone)
 {: #fortigate-deployment-ha-single-zone}
 
-In order to deploy the Fortigate appliance is HA mode, select this offering in the catalog.
+In order to deploy the FortiGate appliance is HA mode, select this offering in the catalog.
 
 ![Image 2](images/image-02.png){: caption="Image 2" caption-side="bottom"}
 
-You’ll be presented with a set of parameters that you must specify to rightly deploy and configure the appliances. A IBM Cloud Schematics workspace will be created automatically to run a Terraform script
+You'll be presented with a set of parameters that you must specify to correctly deploy and configure the appliances. An IBM Cloud Schematics workspace will be created automatically to run a Terraform script.
 
 Here is the list of the parameters:
 
-CLUSTER_NAME: Name of the cluster (must be lowercase), in our case is fortigate-transit-vpc
-
-FGT1_STATIC_IP_PORT1: the static IP address to be assigned to Port 1 of the Primary (ACTIVE) FortiGate, in our case 10.0.0.10
-
-FGT1_STATIC_IP_PORT2: the static IP address to be assigned to Port 2 of the Primary (ACTIVE) FortiGate, in our case 10.0.1.10
-
-FGT1_STATIC_IP_PORT3: the static IP address to be assigned to Port 3 of the Primary (ACTIVE) FortiGate, in our case 10.0.2.10
-
-FGT1_STATIC_IP_PORT4: the static IP address to be assigned to Port 4 of the Primary (ACTIVE) FortiGate, in our case 10.0.3.10
-
-FGT2_STATIC_IP_PORT1: the static IP address to be assigned to Port 1 of the Secondary (PASSIVE) FortiGate, in our case 10.0.0.20
-
-FGT2_STATIC_IP_PORT2: the static IP address to be assigned to Port 2 of the Secondary (PASSIVE) FortiGate, in our case 10.0.1.20
-
-FGT2_STATIC_IP_PORT3: the static IP address to be assigned to Port 3 of the Secondary (PASSIVE) FortiGate, in our case 10.0.2.20
-
-FGT2_STATIC_IP_PORT4: the static IP address to be assigned to Port 4 of the Secondary (PASSIVE) FortiGate, in our case 10.0.3.20
-
-FGT1_PORT4_MGMT_GATEWAY: the gateway IP address for Port 4 (HA management port) on the primary (ACTIVE), in our case it is the 10.0.3.1
-
-IBMCLOUD_API_KEY: the IBM Cloud API Key to be used for the SDN Connector on Fortigate
-
-NETMASK: the subnet mask for the static IP address and NIC of each FortiGate (for all the interfaces); in our case 255.255.255.0
-
-PROFILE: the IBM Cloud VSI profile for the FortiGate appliances; default is cx2-2x4
-
-REGION: the IBM Cloud region for the deployment, in our case eu-de
-
-RESOURCE_GRP:  the Resource Group Name to attach to the FortiGate instances; in our case is andygroth-rg
-
-SECURITY_GROUP: the Security Group to attach to all the FortiGate instance Network Interfaces. In our case we left the default Security Group chatting-vast-exclude-posted
-
-SSH_PUBLIC_KEY: the name of the SSH public key to be used (previously created). In our case is andy-key
-
-SUBNET_1: the ID of the subnet used for port1 on the FortiGate, in our case 02b7-50aacd19-111e-4dbb-af40-e9414856326b
-
-SUBNET_2: the ID of the subnet used for port2 on the FortiGate, in our case 02b7-6a452ae6-6dbd-4e4f-b168-447a13335feb
-
-SUBNET_3: the ID of the subnet used for port3 on the FortiGate, in our case 02b7-e3a8d46c-06ed-452d-aefd-82994e545d87
-
-SUBNET_4: the ID of the subnet used for port4 on the FortiGate, in our case 02b7-aceb9532-007a-4835-8d14-fbc48f8d51e9
-
-VPC: the name of the VPC you want to deploy a FortiGate into, in our case transit-vpc
-
-ZONE: the IBM Cloud zone in the region where to deploy the FortiGate. In our case is eu-de-1
+| Variable | Description | Value |
+|----------|-------------|-------|
+| CLUSTER_NAME | Name of the cluster (must be lowercase) | fortigate-transit-vpc |
+| FGT1_STATIC_IP_PORT1 | The static IP address to be assigned to Port 1 of the Primary (ACTIVE) FortiGate | 10.0.0.10 |
+| FGT1_STATIC_IP_PORT2 | The static IP address to be assigned to Port 2 of the Primary (ACTIVE) FortiGate | 10.0.1.10 |
+| FGT1_STATIC_IP_PORT3 | The static IP address to be assigned to Port 3 of the Primary (ACTIVE) FortiGate | 10.0.2.10 |
+| FGT1_STATIC_IP_PORT4 | The static IP address to be assigned to Port 4 of the Primary (ACTIVE) FortiGate | 10.0.3.10 |
+| FGT2_STATIC_IP_PORT1 | The static IP address to be assigned to Port 1 of the Secondary (PASSIVE) FortiGate | 10.0.0.20 |
+| FGT2_STATIC_IP_PORT2 | The static IP address to be assigned to Port 2 of the Secondary (PASSIVE) FortiGate | 10.0.1.20 |
+| FGT2_STATIC_IP_PORT3 | The static IP address to be assigned to Port 3 of the Secondary (PASSIVE) FortiGate | 10.0.2.20 |
+| FGT2_STATIC_IP_PORT4 | The static IP address to be assigned to Port 4 of the Secondary (PASSIVE) FortiGate | 10.0.3.20 |
+| FGT1_PORT4_MGMT_GATEWAY | The gateway IP address for Port 4 (HA management port) on the primary (ACTIVE) | 10.0.3.1 |
+| IBMCLOUD_API_KEY | The IBM Cloud API Key to be used for the SDN Connector on FortiGate | |
+| NETMASK | The subnet mask for the static IP address and NIC of each FortiGate (for all the interfaces) | 255.255.255.0 |
+| PROFILE | The IBM Cloud VSI profile for the FortiGate appliances; default is cx2-2x4 | cx2-2x4 |
+| REGION | The IBM Cloud region for the deployment | eu-de |
+| RESOURCE_GRP | The Resource Group Name to attach to the FortiGate instances | andygroth-rg |
+| SECURITY_GROUP | The Security Group to attach to all the FortiGate instance Network Interfaces | chatting-vast-exclude-posted |
+| SSH_PUBLIC_KEY | The name of the SSH public key to be used (previously created) | andy-key |
+| SUBNET_1 | The ID of the subnet used for port1 on the FortiGate | 02b7-50aacd19-111e-4dbb-af40-e9414856326b |
+| SUBNET_2 | The ID of the subnet used for port2 on the FortiGate | 02b7-6a452ae6-6dbd-4e4f-b168-447a13335feb |
+| SUBNET_3 | The ID of the subnet used for port3 on the FortiGate | 02b7-e3a8d46c-06ed-452d-aefd-82994e545d87 |
+| SUBNET_4 | The ID of the subnet used for port4 on the FortiGate | 02b7-aceb9532-007a-4835-8d14-fbc48f8d51e9 |
+| VPC | The name of the VPC you want to deploy a FortiGate into | transit-vpc |
+| ZONE | The IBM Cloud zone in the region where to deploy the FortiGate | eu-de-1 |
+{: caption="Table 1. Deployment parameters" caption-side="bottom"}
 
 See below the set of parameters as presented in the UI for the Schematics workspace.
 
@@ -191,7 +172,7 @@ And finally configure the route by specifying as Destination CIDR the PAR just c
 
 ![Image 16](images/image-16.png){: caption="Image 16" caption-side="bottom"}
 
-As everything is completed you should se something like this
+As everything is completed you should see something like this
 
 ![Image 17](images/image-17.png){: caption="Image 17" caption-side="bottom"}
 
@@ -335,15 +316,15 @@ As the setup on the Fortigate and on the IBM Cloud is complete, we can test a sc
 
 The Secondary Fortigate should take over and the SDN Connector, already configured on the Fortigate at deployment time, should allow the reconfiguration of all the routes in the IBM Cloud VPC.
 
-You should see the IBM Cloud Connector already deployed and configured in your Fortigate, like tis
+You should see the IBM Cloud Connector already deployed and configured in your FortiGate, like this
 
 ![Image 39](images/image-39.png){: caption="Image 39" caption-side="bottom"}
 
-Shutdown the primary Fortigate (you can use the Cloud UI for example) while pinging one of the VSIs in the Spoke VPCs (from any of your VSIs simulating the on pre connectivity).
+Shutdown the primary FortiGate (you can use the Cloud UI for example) while pinging one of the VSIs in the Spoke VPCs (from any of your VSIs simulating the on-premises connectivity).
 
-As the primary Fortigate shutdown, you’ll see the ping to fail for few seconds but then working again. The secondary Fortigate took over.
+As the primary FortiGate shutdown, you'll see the ping to fail for few seconds but then working again. The secondary FortiGate took over.
 
-You should prove the IBM Cloud SDN Connector worked by simply verify that all the routes in IBM Cloud have been modified to use, as next hop, the IP address of the interfaces of the secondary Fortigate (10.0.1.20 where the primary Fortigate was 10.0.10 for the private traffic).
+You should prove the IBM Cloud SDN Connector worked by simply verify that all the routes in IBM Cloud have been modified to use, as next hop, the IP address of the interfaces of the secondary FortiGate (10.0.1.20 where the primary FortiGate was 10.0.1.10 for the private traffic).
 
 Routes on the Direct Link route table.
 
