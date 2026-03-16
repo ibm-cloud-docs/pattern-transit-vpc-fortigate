@@ -34,7 +34,7 @@ For this deployment guide, we created the following extensive test environment t
 
 * External Access (North/South):
 
-    - Direct Link: Direct Link connectivity was simulated with a Cloud Connection from a PowerVS workspace in Chennai.  
+    - Direct Link: *In order to simulate an on-prem network, a PowerVS workspace in Chennai was used; this PowerVS is connected to the Transit VPC via a Direct Link Connect. However, this architecture is flexible enough to use any on-prem to IBM Cloud topology a Direct Link connectivity*.  
         - The DL was terminated directly in the transit VPC (no TGW), this allows traffic control with an ingress route table that is separate from the TGW ingress route table.  
         - A Linux based PowerVS instance was deployed to test traffic.  
 
