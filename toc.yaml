@@ -27,12 +27,3 @@ toc:
       id: reference
       topics:
       - responsibilities-da.md
-  - navgroup:
-      id: help
-      topics:
-      - get-help-da.md
-      - topicgroup:
-          id: troubleshooting
-          label: Troubleshooting
-          topics:
-          - troubleshoot.md
