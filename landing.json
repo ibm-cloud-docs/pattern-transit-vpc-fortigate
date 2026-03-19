@@ -17,8 +17,8 @@
         "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-deployment"
       },
       {
-        "title": "Securing multiple landing zones with a transit VPC and advanced security capabilities",
-        "href": "/docs/pattern-transit-vpc?topic=pattern-transit-vpc-transit-vpc"
+        "title": "Related resources",
+        "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-related-resources"
       }
     ]
   },
