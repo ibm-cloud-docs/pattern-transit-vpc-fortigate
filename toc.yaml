@@ -9,7 +9,7 @@ toc:
     use-case: Network appliances
     deployable: false
     description: Use of FortiGate appliances in a transit VPC pattern
-    label: Docs subcollection title
+    label: Securing multiple landing zones with a transit VPC and Fortigate firewalls
   entries:
   - navgroup:
       id: overview

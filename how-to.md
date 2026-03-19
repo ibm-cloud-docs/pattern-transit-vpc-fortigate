@@ -1,7 +1,7 @@
 ---
 
 copyright:
-  years: 2025
+  years: 2026
 lastupdated: "2026-02-26"
 
 keywords:
@@ -23,7 +23,7 @@ In order to deploy the FortiGate appliance in HA mode (Active/Passive), select t
 
 ![Image 2](images/image-02.png){: caption-side="bottom"}
 
-You'll be presented with a set of parameters that you must specify to correctly deploy and configure the appliances. An IBM Cloud Schematics workspace will be created automatically to run a Terraform script.
+You'll be presented with a set of parameters that you must specify to correctly deploy and configure the appliances. An {{site.data.keyword.bplong}} workspace will be created automatically to run a Terraform script.
 
 Here is the list of the parameters:
 
@@ -39,10 +39,10 @@ Here is the list of the parameters:
 | FGT2_STATIC_IP_PORT3 | The static IP address to be assigned to Port 3 of the Secondary (PASSIVE) FortiGate | 10.0.2.20 |
 | FGT2_STATIC_IP_PORT4 | The static IP address to be assigned to Port 4 of the Secondary (PASSIVE) FortiGate | 10.0.3.20 |
 | FGT1_PORT4_MGMT_GATEWAY | The gateway IP address for Port 4 (HA management port) on the primary (ACTIVE) | 10.0.3.1 |
-| IBMCLOUD_API_KEY | The IBM Cloud API Key to be used for the SDN Connector on FortiGate | |
+| IBMCLOUD_API_KEY | The {{site.data.keyword.cloud_notm}} API Key to be used for the SDN Connector on FortiGate | |
 | NETMASK | The subnet mask for the static IP address and NIC of each FortiGate (for all the interfaces) | 255.255.255.0 |
-| PROFILE | The IBM Cloud VSI profile for the FortiGate appliances; default is cx2-2x4 | cx2-2x4 |
-| REGION | The IBM Cloud region for the deployment | eu-de |
+| PROFILE | The {{site.data.keyword.cloud_notm}} {{site.data.keyword.vsi_is_short}} profile for the FortiGate appliances; default is cx2-2x4 | cx2-2x4 |
+| REGION | The {{site.data.keyword.cloud_notm}} region for the deployment | eu-de |
 | RESOURCE_GRP | The Resource Group Name to attach to the FortiGate instances | andygroth-rg |
 | SECURITY_GROUP | The Security Group to attach to all the FortiGate instance Network Interfaces | chatting-vast-exclude-posted |
 | SSH_PUBLIC_KEY | The name of the SSH public key to be used (previously created) | andy-key |
@@ -51,10 +51,10 @@ Here is the list of the parameters:
 | SUBNET_3 | The ID of the subnet used for port3 on the FortiGate | 02b7-e3a8d46c-06ed-452d-aefd-82994e545d87 |
 | SUBNET_4 | The ID of the subnet used for port4 on the FortiGate | 02b7-aceb9532-007a-4835-8d14-fbc48f8d51e9 |
 | VPC | The name of the VPC you want to deploy a FortiGate into | transit-vpc |
-| ZONE | The IBM Cloud zone in the region where to deploy the FortiGate | eu-de-1 |
+| ZONE | The {{site.data.keyword.cloud_notm}} zone in the region where to deploy the FortiGate | eu-de-1 |
 {: caption="Table 1. Deployment parameters" caption-side="bottom"}
 
-See below the set of parameters as presented in the UI for the Schematics workspace.
+See below the set of parameters as presented in the UI for the {{site.data.keyword.bpshort}} workspace.
 
 ![Image 3](images/image-03.png){: caption-side="bottom"}
 
@@ -64,7 +64,7 @@ See below the set of parameters as presented in the UI for the Schematics worksp
 ## Fortigate appliances description
 {: #fortigate-appliances-description}
 
-Once the deployment of the FortiGate appliances is complete, you can see two new VSIs deployed into the VPC where the first one is the active and the second one the passive. You should see something like this
+Once the deployment of the FortiGate appliances is complete, you can see two new {{site.data.keyword.vsi_is_short}}s deployed into the {{site.data.keyword.vpc_short}} where the first one is the active and the second one the passive. You should see something like this
 
 ![Image 5](images/image-05.png){: caption="Image 5" caption-side="bottom"}
 
@@ -72,18 +72,18 @@ In the Networking tab you should see the list of the VNIs that have been created
 
 ![Image 6](images/image-06.png){: caption="Image 6" caption-side="bottom"}
 
-Port 1 is the management port, not used for any kind of traffic inspection. A Floating IP address is assigned so the Fortigate can be reached via internet (this can be deleted in a later stage)
+Port 1 is the management port, not used for any kind of traffic inspection. A {{site.data.keyword.fip_is_short}} address is assigned so the Fortigate can be reached via internet (this can be deleted in a later stage)
 
-Port 2 is for the internal traffic. The IP address of this VNI will be the IP address of the next hop configured on the VPC routes
+Port 2 is for the internal traffic. The IP address of this VNI will be the IP address of the next hop configured on the {{site.data.keyword.vpc_short}} routes
 
 Port 3 is a dedicated port for Heartbeat for the High Availability. See the Fortinet documentation: https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/849059/ha-heartbeat-interface
 
 Port 4 is dedicated to the HA Reserved Management Interface. This interface allows direct management access to each unit in the cluster using separate IP addresses by reserving a specific management port within the HA configuration. For more details, refer to the Fortinet documentation: https://community.fortinet.com/t5/FortiGate/Technical-Tip-HA-Reserved-Management-Interface/ta-p/190132
 
-*The two interfaces with assigned public IP addresses should be protected by leveraging either VPC Security Groups or the vFSA trusthost capability to enforce access controls (see: https://docs.fortinet.com/document/fortigate/6.4.0/hardening-your-fortigate/582009/system-administrator-best-practices)*
+*The two interfaces with assigned public IP addresses should be protected by leveraging either {{site.data.keyword.vpc_short}} Security Groups or the vFSA trusthost capability to enforce access controls (see: https://docs.fortinet.com/document/fortigate/6.4.0/hardening-your-fortigate/582009/system-administrator-best-practices)*
 
 
-It should be considered that each VSI in IBM Cloud VPC supports a maximum of five virtual network interfaces (VNIs). Moreover, the instance’s aggregate network throughput is evenly apportioned across all attached VNIs; consequently, dedicating interfaces to management and HA heartbeat traffic, both typically low bandwidth, can reduce the effective headroom available to data plane interfaces. Both constraints can be solved by selecting VPC Gen 4 profiles, which provide enhanced networking characteristics (see: https://cloud.ibm.com/docs/vpc?topic=vpc-general-purpose-vsi-profiles-gen4-intel&interface=ui).
+It should be considered that each {{site.data.keyword.vsi_is_short}} in {{site.data.keyword.cloud_notm}} {{site.data.keyword.vpc_short}} supports a maximum of five virtual network interfaces (VNIs). Moreover, the instance's aggregate network throughput is evenly apportioned across all attached VNIs; consequently, dedicating interfaces to management and HA heartbeat traffic, both typically low bandwidth, can reduce the effective headroom available to data plane interfaces. Both constraints can be solved by selecting {{site.data.keyword.vpc_short}} Gen 4 profiles, which provide enhanced networking characteristics (see: https://cloud.ibm.com/docs/vpc?topic=vpc-general-purpose-vsi-profiles-gen4-intel&interface=ui).
 
 
 See here the configuration for the High Availability:
@@ -92,7 +92,7 @@ See here the configuration for the High Availability:
 
 Initiate the Fortigate
 
-Open the VNC Console on each of the Fortigate VSI and login as admin. The password to login the first time is the VSI ID as shown in the screenshot.
+Open the VNC Console on each of the Fortigate {{site.data.keyword.vsi_is_short}} and login as admin. The password to login the first time is the {{site.data.keyword.vsi_is_short}} ID as shown in the screenshot.
 
 ![Image 8](images/image-08.png){: caption="Image 8" caption-side="bottom"}
 
@@ -117,7 +117,7 @@ end
 
 This should be configured on both the active and passive Fortigate.
 
-Access FortiGate through the public IP address (the Floating IP address for the Management port).
+Access FortiGate through the public IP address (the {{site.data.keyword.fip_is_short}} address for the Management port).
 
 At the very first login, you are asked to apply for the license; please follow the procedure as described in the Fortinet documentation (you’ll be requested to reboot the two appliances during the process)
 
@@ -131,7 +131,7 @@ Once the license is applied, you can check the High Availability is already conf
 ## Add a dedicated interface for public connectivity
 {: #add-a-dedicated-interface-for-public-connectivity}
 
-To access the workloads on VPCs via internet (via the Public Address Range), we have created a dedicated interface for it, the port 5. We need to assign an IP address in the subnet transit-eu1-public both on the VNI like in this screenshot (in our case the IP is 10.0.4.10):
+To access the workloads on {{site.data.keyword.vpc_short}}s via internet (via the Public Address Range), we have created a dedicated interface for it, the port 5. We need to assign an IP address in the subnet transit-eu1-public both on the VNI like in this screenshot (in our case the IP is 10.0.4.10):
 
 ![Image 10](images/image-10.png){: caption="Image 10" caption-side="bottom"}
 
@@ -145,9 +145,9 @@ Please note this should be done for both the Active and Passive appliances.
 ## Create a Public Address Range subnet and route the public traffic
 {: #create-a-public-address-range-subnet-and-route-the-public-traffic}
 
-A Public Address Range (PAR) is a contiguous set of public IPs that you can reserve and bind to a VPC in an availability zone.
+A Public Address Range (PAR) is a contiguous set of public IPs that you can reserve and bind to a {{site.data.keyword.vpc_short}} in an availability zone.
 
-These IPs can be routed through FortiGate by simply configuring a public ingress routing to send the destination IP range to a FortiGate next-hop (in our case the IP of the port 5 on Fortigate). Response traffic from the target retains the original source IP as it exits the VPC, ensuring that return traffic isn't dropped.
+These IPs can be routed through FortiGate by simply configuring a public ingress routing to send the destination IP range to a FortiGate next-hop (in our case the IP of the port 5 on Fortigate). Response traffic from the target retains the original source IP as it exits the {{site.data.keyword.vpc_short}}, ensuring that return traffic isn't dropped.
 
 Here the creation of the Public Address Range, to be bound to the transit-vpc in the zone eu-de-1
 
@@ -162,7 +162,7 @@ As the PAR creation is completed, you should see something like this:
 
 We need to create the route for this VPC:
 
-Go to the Route, select the VPC transit-vpc and create a new Route
+Go to the Route, select the {{site.data.keyword.vpc_short}} transit-vpc and create a new Route
 
 ![Image 15](images/image-15.png){: caption="Image 15" caption-side="bottom"}
 
@@ -178,9 +178,9 @@ As everything is completed you should see something like this
 
 ![Image 18](images/image-18.png){: caption="Image 18" caption-side="bottom"}
 
-Moreover, in order to allow outbound connectivity from the spoke VSIs to internet, we have to add a new route into the route table for the Transit Gateway.
+Moreover, in order to allow outbound connectivity from the spoke {{site.data.keyword.vsi_is_short}}s to internet, we have to add a new route into the route table for the {{site.data.keyword.tg_short}}.
 
-Select the route table that has the transit Gateway as Traffic source
+Select the route table that has the {{site.data.keyword.tg_short}} as Traffic source
 
 ![Image 19](images/image-19.png){: caption="Image 19" caption-side="bottom"}
 
@@ -192,15 +192,15 @@ You should see these routes in your routing table:
 
 ![Image 21](images/image-21.png){: caption="Image 21" caption-side="bottom"}
 
-You can check that this route has been advertised into the Transit Gateway (run a new Generate report):
+You can check that this route has been advertised into the {{site.data.keyword.tg_short}} (run a new Generate report):
 
 ![Image 22](images/image-22.png){: caption="Image 22" caption-side="bottom"}
 
-The last step is to configure the route for the routing table for the traffic having source the Direct Link.
+The last step is to configure the route for the routing table for the traffic having source the {{site.data.keyword.dl_short}}.
 
 ![Image 23](images/image-23.png){: caption="Image 23" caption-side="bottom"}
 
-Once selected, setup the route for the Spoke VPCs to be routed through the Port 2 on the FortiGate (IP 10.0.1.10). You should see something like this:
+Once selected, setup the route for the Spoke {{site.data.keyword.vpc_short}}s to be routed through the Port 2 on the FortiGate (IP 10.0.1.10). You should see something like this:
 
 ![Image 24](images/image-24.png){: caption="Image 24" caption-side="bottom"}
 
@@ -208,7 +208,7 @@ Once selected, setup the route for the Spoke VPCs to be routed through the Port 
 ## Enabling spoofing
 {: #enabling-spoofing}
 
-If VPC routes are configured to use a FortiGate interface as the next hop, IP spoofing needs to be enabled on that interface so that it can forward traffic correctly.
+If {{site.data.keyword.vpc_short}} routes are configured to use a FortiGate interface as the next hop, IP spoofing needs to be enabled on that interface so that it can forward traffic correctly.
 
 In our case it should be enabled on port 2 and port 5; see this example.
 
@@ -218,9 +218,9 @@ In our case it should be enabled on port 2 and port 5; see this example.
 ### Configure the static routes on Fortigate
 {: #configure-the-static-routes-on-fortigate}
 
-In order to allow traffic inside and outside the Transit VPC, we have to configure the static routes for the internal traffic (port 2) where the gateway is the gateway of the subnet for the IP of the “traffic” port (port2). In our case the gateway IP is 10.0.1.1.
+In order to allow traffic inside and outside the Transit {{site.data.keyword.vpc_short}}, we have to configure the static routes for the internal traffic (port 2) where the gateway is the gateway of the subnet for the IP of the "traffic" port (port2). In our case the gateway IP is 10.0.1.1.
 
-The Destination subnets are all the subnets to be connected inside the Cloud and to subnets connected via VPN and Direct Link.
+The Destination subnets are all the subnets to be connected inside the Cloud and to subnets connected via VPN and {{site.data.keyword.dl_short}}.
 
 We also need to setup the default route for the port 5, where the traffic from/to internet to the internal network should happen.
 
@@ -246,11 +246,11 @@ This section describes the connectivity test to validate the various use cases.
 ### From server connected via the VPN to Spokes and vice versa
 {: #from-server-connected-via-the-vpn-to-spokes-and-vice-versa}
 
-In order to test the connectivity between the VSIs into the Spoke VPCs and the remote servers connected via the VPN tunnel, login into this server and ping the VSI. You should see the ping is successful like this.
+In order to test the connectivity between the {{site.data.keyword.vsi_is_short}}s into the Spoke {{site.data.keyword.vpc_short}}s and the remote servers connected via the VPN tunnel, login into this server and ping the {{site.data.keyword.vsi_is_short}}. You should see the ping is successful like this.
 
 ![Image 28](images/image-28.png){: caption="Image 28" caption-side="bottom"}
 
-The outbound connectivity can be tested by pinging the remote server from the VSI in one of the spoke VPCs. You should see the ping is successful like this:
+The outbound connectivity can be tested by pinging the remote server from the {{site.data.keyword.vsi_is_short}} in one of the spoke {{site.data.keyword.vpc_short}}s. You should see the ping is successful like this:
 
 ![Image 29](images/image-29.png){: caption="Image 29" caption-side="bottom"}
 
@@ -258,17 +258,17 @@ The outbound connectivity can be tested by pinging the remote server from the VS
 ### From Power (DL) to Spokes and vice versa
 {: #from-power-dl-to-spokes-and-vice-versa}
 
-In order to test the connectivity between the VSIs into the spoke VPCs and the remote servers connected via the Direct Link, login into the PowerVS VSI and ping the VSI. You should see the ping is successful like this.
+In order to test the connectivity between the {{site.data.keyword.vsi_is_short}}s into the spoke {{site.data.keyword.vpc_short}}s and the remote servers connected via the {{site.data.keyword.dl_short}}, login into the {{site.data.keyword.powerSys_notm}} {{site.data.keyword.vsi_is_short}} and ping the {{site.data.keyword.vsi_is_short}}. You should see the ping is successful like this.
 
 
 
-Please note that, if the PowerVS is connected to a public network with a second interface, its default route is configured to use this interface. This means that we need to add a static route in the PowerVS to route the traffic to the VPC Spoke VSIs through the private network. You should see something like this:
+Please note that, if the {{site.data.keyword.powerSys_notm}} is connected to a public network with a second interface, its default route is configured to use this interface. This means that we need to add a static route in the {{site.data.keyword.powerSys_notm}} to route the traffic to the {{site.data.keyword.vpc_short}} Spoke {{site.data.keyword.vsi_is_short}}s through the private network. You should see something like this:
 
 ![Image 31](images/image-31.png){: caption="Image 31" caption-side="bottom"}
 
-Where all the 10.0.0.0/8 subnet (that includes all the subnets in the Spoke VPCs) is routed via the gateway on the private interface env3.
+Where all the 10.0.0.0/8 subnet (that includes all the subnets in the Spoke {{site.data.keyword.vpc_short}}s) is routed via the gateway on the private interface env3.
 
-We can test also we can ping the PowerVS VSI from one of the VSIs in the Spoke VPCs.
+We can test also we can ping the {{site.data.keyword.powerSys_notm}} {{site.data.keyword.vsi_is_short}} from one of the {{site.data.keyword.vsi_is_short}}s in the Spoke {{site.data.keyword.vpc_short}}s.
 
 ![Image 32](images/image-32.png){: caption="Image 32" caption-side="bottom"}
 
@@ -276,21 +276,21 @@ We can test also we can ping the PowerVS VSI from one of the VSIs in the Spoke V
 ### From Spoke 1 to Spoke 2
 {: #from-spoke-1-to-spoke-2}
 
-In order to test the connectivity between the VSIs into the spoke VPCs, login into the VSI in one spoke VPC and ping the other spoke VPC . You should see the ping is successful.
+In order to test the connectivity between the {{site.data.keyword.vsi_is_short}}s into the spoke {{site.data.keyword.vpc_short}}s, login into the {{site.data.keyword.vsi_is_short}} in one spoke {{site.data.keyword.vpc_short}} and ping the other spoke {{site.data.keyword.vpc_short}} . You should see the ping is successful.
 
 ![Image 33](images/image-33.png){: caption="Image 33" caption-side="bottom"}
 
 ![Image 34](images/image-34.png){: caption="Image 34" caption-side="bottom"}
 
 
-### From Internet to Spoke VSIs and from Spoke VSIs to internet
+### From Internet to Spoke {{site.data.keyword.vsi_is_short}}s and from Spoke {{site.data.keyword.vsi_is_short}}s to internet
 {: #from-internet-to-spoke-vsis-and-from-spoke-vsis-to-internet}
 
-In order to enable access to one of the VSI into the spoke VPCs from internet and also to allow the VSI to access some services on internet, we have to do some additional configuration in FortiGate.
+In order to enable access to one of the {{site.data.keyword.vsi_is_short}} into the spoke {{site.data.keyword.vpc_short}}s from internet and also to allow the {{site.data.keyword.vsi_is_short}} to access some services on internet, we have to do some additional configuration in FortiGate.
 
 Here are the steps to allow inbound connectivity:
 
-Create a Virtual IP that maps one of the IP addresses in the Public Address Range to the private IP address of the VSI. The interface where the “translation” happens is the interface dedicated to the public traffic (port 5)
+Create a Virtual IP that maps one of the IP addresses in the Public Address Range to the private IP address of the {{site.data.keyword.vsi_is_short}}. The interface where the "translation" happens is the interface dedicated to the public traffic (port 5)
 
 ![Image 35](images/image-35.png){: caption="Image 35" caption-side="bottom"}
 
@@ -300,11 +300,11 @@ Create a Firewall Policy that allows traffic from port 5 to port 2. The destinat
 
 ![Image 37](images/image-37.png){: caption="Image 37" caption-side="bottom"}
 
-Try to ping the VSI from internet, by using the public IP address. The VSI should be reachable.
+Try to ping the {{site.data.keyword.vsi_is_short}} from internet, by using the public IP address. The {{site.data.keyword.vsi_is_short}} should be reachable.
 
 ![Image 38](images/image-38.png){: caption="Image 38" caption-side="bottom"}
 
-Here are the steps to allow outbound connectivity (from the VSI to internet):
+Here are the steps to allow outbound connectivity (from the {{site.data.keyword.vsi_is_short}} to internet):
 
 Create a Firewall Policy that allows traffic from the internal interface (port 2) to the public interface (port 5). In this case the NAT option must be selected.
 
@@ -314,28 +314,28 @@ Create a Firewall Policy that allows traffic from the internal interface (port 2
 ### Testing the High Availability failover
 {: #testing-the-high-availability-failover}
 
-As the setup on the Fortigate and on the IBM Cloud is complete, we can test a scenario where the primary Fortigate goes down.
+As the setup on the Fortigate and on the {{site.data.keyword.cloud_notm}} is complete, we can test a scenario where the primary Fortigate goes down.
 
-The Secondary Fortigate should take over and the SDN Connector, already configured on the Fortigate at deployment time, should allow the reconfiguration of all the routes in the IBM Cloud VPC.
+The Secondary Fortigate should take over and the SDN Connector, already configured on the Fortigate at deployment time, should allow the reconfiguration of all the routes in the {{site.data.keyword.cloud_notm}} {{site.data.keyword.vpc_short}}.
 
-You should see the IBM Cloud Connector already deployed and configured in your FortiGate, like this
+You should see the {{site.data.keyword.cloud_notm}} Connector already deployed and configured in your FortiGate, like this
 
 ![Image 40](images/image-40.png){: caption="Image 40" caption-side="bottom"}
 
-Shutdown the primary FortiGate (you can use the Cloud UI for example) while pinging one of the VSIs in the Spoke VPCs (from any of your VSIs simulating the on-premises connectivity).
+Shutdown the primary FortiGate (you can use the Cloud UI for example) while pinging one of the {{site.data.keyword.vsi_is_short}}s in the Spoke {{site.data.keyword.vpc_short}}s (from any of your {{site.data.keyword.vsi_is_short}}s simulating the on-premises connectivity).
 
 As the primary FortiGate shutdown, you'll see the ping to fail for few seconds but then working again. The secondary FortiGate took over.
 
-You should prove the IBM Cloud SDN Connector worked by simply verify that all the routes in IBM Cloud have been modified to use, as next hop, the IP address of the interfaces of the secondary FortiGate (10.0.1.20 where the primary FortiGate was 10.0.1.10 for the private traffic).
+You should prove the {{site.data.keyword.cloud_notm}} SDN Connector worked by simply verify that all the routes in {{site.data.keyword.cloud_notm}} have been modified to use, as next hop, the IP address of the interfaces of the secondary FortiGate (10.0.1.20 where the primary FortiGate was 10.0.1.10 for the private traffic).
 
-Routes on the Direct Link route table.
+Routes on the {{site.data.keyword.dl_short}} route table.
 
 ![Image 41](images/image-41.png){: caption="Image 41" caption-side="bottom"}
 
-Routes on the Ingress route on the Transit Gateway route table.
+Routes on the Ingress route on the {{site.data.keyword.tg_short}} route table.
 
 ![Image 42](images/image-42.png){: caption="Image 42" caption-side="bottom"}
 
-You can verify that also the next hop for the public network route table has been dynamically changed from 10.0.4.10 to 10.0.4.20, from the IBM Cloud SDN Connector.
+You can verify that also the next hop for the public network route table has been dynamically changed from 10.0.4.10 to 10.0.4.20, from the {{site.data.keyword.cloud_notm}} SDN Connector.
 
 ![Image 43](images/image-43.png){: caption="Image 43" caption-side="bottom"}

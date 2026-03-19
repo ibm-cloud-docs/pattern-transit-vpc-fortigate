@@ -1,9 +1,7 @@
 {
   "version": 2,
   "title": "Securing multiple landing zones with a transit VPC and Fortigate firewalls",
-  "introduction": "This is a description of what the user will be able to find in the content for your solution.",
-  "product_page": "https://ibm.com/cloud/solution-page",
-  "deployment_url": "https://cloud.ibm.com/catalog/content/url/to/deploy",
+  "introduction": "This deployment guide describes a scenario for securing multiple landing zones using a transit VPC architecture with FortiGate firewalls on IBM Cloud.",
   "section_topics": {
     "links": [
       {
