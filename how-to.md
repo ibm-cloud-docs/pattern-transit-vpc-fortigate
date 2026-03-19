@@ -83,7 +83,7 @@ Port 4 is dedicated to the HA Reserved Management Interface. This interface allo
 *The two interfaces with assigned public IP addresses should be protected by leveraging either VPC Security Groups or the vFSA trusthost capability to enforce access controls (see: https://docs.fortinet.com/document/fortigate/6.4.0/hardening-your-fortigate/582009/system-administrator-best-practices)*
 
 
-It should be considered that each VSI in IBM Cloud VPC supports a maximum of five virtual network interfaces (VNIs). Moreover, the instance’s aggregate network throughput is evenly apportioned across all attached VNIs; consequently, dedicating interfaces to management and HA heartbeat traffic, both typically low bandwidth, can reduce the effective headroom available to data plane interfaces. Both constraints can be solved by selecting VPC Gen 4 profiles, which provide enhanced networking characteristics (see: https://cloud.ibm.com/docs/vpc?topic=vpc-general-purpose-vsi-profiles-gen4-intel&interface=ui). 
+It should be considered that each VSI in IBM Cloud VPC supports a maximum of five virtual network interfaces (VNIs). Moreover, the instance’s aggregate network throughput is evenly apportioned across all attached VNIs; consequently, dedicating interfaces to management and HA heartbeat traffic, both typically low bandwidth, can reduce the effective headroom available to data plane interfaces. Both constraints can be solved by selecting VPC Gen 4 profiles, which provide enhanced networking characteristics (see: https://cloud.ibm.com/docs/vpc?topic=vpc-general-purpose-vsi-profiles-gen4-intel&interface=ui).
 
 
 See here the configuration for the High Availability:
@@ -98,21 +98,22 @@ Open the VNC Console on each of the Fortigate VSI and login as admin. The passwo
 
 Configure a static IP address on the management interface and setup a default static route to access the Fortigate. See the FortiGate documentation: https://docs.fortinet.com/document/fortigate-private-cloud/7.6.0/vmware-esxi-administration-guide/615472/configuring-port-1
 
-In our case we have (on the active instance):  
-<em>
-edit port1  
-set mode static  
-set ip 10.0.0.10 255.255.255.0  
-next  
-end  
+In our case we have (on the active instance):
+```text
+edit port1
+set mode static
+set ip 10.0.0.10 255.255.255.0
+next
+end
 
-config router static  
-edit 1  
-set device port1  
-set gateway 10.0.0.1  
-next  
-end  
-</em>  
+config router static
+edit 1
+set device port1
+set gateway 10.0.0.1
+next
+end
+```
+{: codeblock}
 
 This should be configured on both the active and passive Fortigate.
 
