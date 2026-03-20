@@ -21,7 +21,7 @@ subcollection: pattern-transit-vpc-fortigate
 
 In order to deploy the FortiGate appliance in HA mode (Active/Passive), select this offering in the catalog.
 
-![Image 2](images/image-02.png){: caption-side="bottom"}
+![Image 2](images/image-02.png){: caption="" caption-side="bottom"}
 
 You'll be presented with a set of parameters that you must specify to correctly deploy and configure the appliances. An {{site.data.keyword.bplong}} workspace will be created automatically to run a Terraform script.
 
@@ -52,11 +52,11 @@ Here is the list of the parameters:
 | SUBNET_4 | The ID of the subnet used for port4 on the FortiGate | 02b7-aceb9532-007a-4835-8d14-fbc48f8d51e9 |
 | VPC | The name of the VPC you want to deploy a FortiGate into | transit-vpc |
 | ZONE | The {{site.data.keyword.cloud_notm}} zone in the region where to deploy the FortiGate | eu-de-1 |
-{: caption="Table 1. Deployment parameters" caption-side="bottom"}
+{: caption="Deployment parameters" caption-side="bottom"}
 
 See below the set of parameters as presented in the UI for the {{site.data.keyword.bpshort}} workspace.
 
-![Image 3](images/image-03.png){: caption-side="bottom"}
+![Image 3](images/image-03.png){: caption="" caption-side="bottom"}
 
 ![Image 4](images/image-04.png){: caption="Image 4" caption-side="bottom"}
 
