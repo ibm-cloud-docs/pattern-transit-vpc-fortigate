@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "title": "Securing multiple landing zones with a transit VPC and Fortigate firewalls",
+  "introduction": "This deployment guide describes a scenario for securing multiple landing zones using a transit VPC architecture with FortiGate firewalls on IBM Cloud.",
+  "section_topics": {
+    "links": [
+      {
+        "title": "Overview",
+        "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-overview"
+      },
+      {
+        "title": "Architecture",
+        "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-architecture"
+      },
+      {
+        "title": "Deployment",
+        "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-deployment"
+      },
+      {
+        "title": "Related resources",
+        "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-related-resources"
+      }
+    ]
+  },
+  "section_architectures": [
+    {
+      "title": "Architecture",
+      "href": "/docs/pattern-transit-vpc-fortigate?topic=pattern-transit-vpc-fortigate-architecture",
+      "deployable": true
+    }
+  ]
+}
