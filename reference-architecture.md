@@ -17,7 +17,7 @@ subcollection: pattern-transit-vpc-fortigate
 
 For this deployment guide, we created the following extensive test environment to simulate traffic flow for each of our connectivity use cases. Here is a diagram:
 
-![Image 1](images/image-01.svg){: caption="Image 1" caption-side="bottom"}
+![Image 1](images/image-01.svg){: caption="Architecture Diagram" caption-side="bottom"}
 
 ## Architecture details:
 {: #architecture details}
