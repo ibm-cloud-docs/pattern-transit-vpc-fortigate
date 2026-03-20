@@ -21,7 +21,7 @@ subcollection: pattern-transit-vpc-fortigate
 
 In order to deploy the FortiGate appliance in HA mode (Active/Passive), select this offering in the catalog.
 
-![Image 2](images/image-02.png)
+![Image 2](images/image-02.png){: caption="Image 2" caption-side="bottom"}
 
 You'll be presented with a set of parameters that you must specify to correctly deploy and configure the appliances. An {{site.data.keyword.bplong}} workspace will be created automatically to run a Terraform script.
 
